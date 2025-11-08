@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Application Form</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        /* Custom styles for the Inter font and main background */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        /* Custom focus state for form elements */
+        .form-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div id="appContainer" class="max-w-3xl mx-auto my-10 bg-white shadow-2xl rounded-xl p-6 md:p-10 transition-all duration-300">
+
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-extrabold text-blue-700">Course Registration</h1>
+            <p class="text-gray-500 mt-2">Submit your details to enroll in the program.</p>
+        </header>
+
+        <!-- 1. The Registration Form Container -->
+        <div id="formContainer">
+            <form id="registrationForm" class="space-y-6">
+                
+                <!-- Personal Details Section -->
+                <div class="border-b border-gray-200 pb-4">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">Personal Details</h2>
+                    
+                    <div>
+                        <label for="fullName" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="John Doe" 
+                               class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                    </div>
+                    
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="name@example.com"
+                               class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                    </div>
+
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="(123) 456-7890"
+                               class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                    </div>
+                </div>
+
+                <!-- Course Selection Section -->
+                <div class="pt-4">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">Course Selection</h2>
+                    
+                    <div>
+                        <label for="course" class="block text-sm font-medium text-gray-700 mb-1">Select Course</label>
+                        <select id="course" name="course" required
+                                class="form-input w-full p-3 border border-gray-300 rounded-lg appearance-none bg-white transition duration-150 ease-in-out">
+                            <option value="">-- Choose a Course --</option>
+                            <option value="Web Development Fundamentals">Web Development Fundamentals</option>
+                            <option value="Data Science Mastery">Data Science Mastery</option>
+                            <option value="UX/UI Design Principles">UX/UI Design Principles</option>
+                            <option value="Cloud Computing with Gemini">Cloud Computing with Gemini</option>
+                            <option value="Advanced JavaScript (Node & React)">Advanced JavaScript (Node & React)</option>
+                            <option value="Python for Machine Learning">Python for Machine Learning</option>
+                            <option value="Database Administration (SQL/NoSQL)">Database Administration (SQL/NoSQL)</option>
+                            <option value="Cybersecurity and Ethical Hacking">Cybersecurity and Ethical Hacking</option>
+                            <option value="DevOps and CI/CD Pipelines">DevOps and CI/CD Pipelines</option>
+                            <option value="Mobile App Development (Native/Hybrid)">Mobile App Development (Native/Hybrid)</option>
+                            <option value="Artificial Intelligence and NLP">Artificial Intelligence and NLP</option>
+                            <option value="Financial Modeling and Analysis">Financial Modeling and Analysis</option>
+                            <option value="Digital Marketing Strategy">Digital Marketing Strategy</option>
+                            <option value="Project Management Professional (PMP)">Project Management Professional (PMP)</option>
+                            <option value="C++ for Game Development">C++ for Game Development</option>
+                            <option value="Blockchain and Distributed Ledgers">Blockchain and Distributed Ledgers</option>
+                            <option value="Introduction to Quantum Computing">Introduction to Quantum Computing</option>
+                            <option value="Technical Writing and Documentation">Technical Writing and Documentation</option>
+                            <option value="Serverless Architectures on AWS/GCP">Serverless Architectures on AWS/GCP</option>
+                            <option value="Advanced Data Visualization with D3">Advanced Data Visualization with D3</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="startDate" class="block text-sm font-medium text-gray-700 mb-1">Preferred Start Date</label>
+                        <input type="date" id="startDate" name="startDate" required
+                               class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out">
+                    </div>
+
+                    <div>
+                        <label for="comments" class="block text-sm font-medium text-gray-700 mb-1">Additional Comments (Optional)</label>
+                        <textarea id="comments" name="comments" rows="3" placeholder="Any special requests or questions?"
+                                  class="form-input w-full p-3 border border-gray-300 rounded-lg transition duration-150 ease-in-out"></textarea>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-6">
+                    <button type="submit" 
+                            class="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg shadow-md transition duration-200 ease-in-out transform hover:scale-[1.01] focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        Submit Application
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 2. The Submission Result Display Container (Initially Hidden) -->
+        <div id="resultContainer" class="hidden">
+            <div id="submissionResult" class="bg-green-50 border-l-4 border-green-500 p-6 rounded-lg shadow-lg">
+                <!-- Content will be injected here by jQuery -->
+            </div>
+            <div class="text-center mt-8">
+                 <button id="newApplicationBtn" 
+                        class="py-2 px-4 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold rounded-lg transition duration-200">
+                    Submit New Application
+                </button>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        // Use jQuery to handle the form submission and data display
+        $(document).ready(function() {
+            
+            // Helper function to display errors, checking for both message and errors array from PHP
+            function displayError(message, errors = []) {
+                let errorHtml = `<div id="serverError" class="p-3 mb-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">`;
+                errorHtml += `<p class="font-bold mb-1">${message}</p>`;
+                if (errors.length > 0) {
+                    errorHtml += `<ul class="list-disc list-inside text-sm mt-2">`;
+                    errors.forEach(err => {
+                        errorHtml += `<li>${err}</li>`;
+                    });
+                    errorHtml += `</ul>`;
+                }
+                errorHtml += `</div>`;
+                
+                $('#appContainer').prepend(errorHtml);
+                setTimeout(() => $('#serverError').remove(), 8000); // Increased visibility time for complex errors
+            }
+
+            
+            // --- Form Submission Handler ---
+            $('#registrationForm').on('submit', function(event) {
+                // Prevent the default HTML form submission (which would cause a page refresh)
+                event.preventDefault();
+
+                // 1. Collect Data
+                const data = {
+                    fullName: $('#fullName').val().trim(),
+                    email: $('#email').val().trim(),
+                    phone: $('#phone').val().trim(),
+                    course: $('#course').val(),
+                    startDate: $('#startDate').val(),
+                    comments: $('#comments').val().trim()
+                };
+
+                // Simple client-side validation check (basic presence check)
+                if (!data.fullName || !data.email || !data.course || !data.startDate) {
+                    displayError('Client-side validation failed.', ['Please fill out all required fields marked with *']);
+                    return;
+                }
+                
+                // Display a loading indicator
+                $('#formContainer').append('<div id="loading" class="text-center mt-4 text-blue-500 font-semibold">Processing...</div>');
+                $('button[type="submit"]').prop('disabled', true).text('Submitting...');
+
+
+                // 2. AJAX CALL TO PHP
+                $.ajax({
+                    url: 'process.php', // The PHP script URL
+                    method: 'POST',
+                    data: data,
+                    success: function(response) {
+                        // This runs on successful server communication (200 OK)
+                        $('#loading').remove();
+                        $('button[type="submit"]').prop('disabled', false).text('Submit Application');
+
+                        // Attempt to parse the response
+                        let result;
+                        try {
+                            result = (typeof response === 'string') ? JSON.parse(response) : response;
+                        } catch (e) {
+                            displayError('Server returned an invalid JSON response. Check process.php output.');
+                            return;
+                        }
+
+                        if (result.success) {
+                            // On success, display the formatted results on the frontend
+                            displayResults(data);
+                        } else {
+                            // Handle server-side errors returned by PHP (either in message or errors array)
+                            displayError(result.message || 'An unknown server error occurred.', result.errors || []);
+                        }
+                    },
+                    error: function(jqXHR, textStatus, errorThrown) {
+                        // This runs if the request fails (e.g., 404, network error)
+                        $('#loading').remove();
+                        $('button[type="submit"]').prop('disabled', false).text('Submit Application');
+                        
+                        // --- DEBUGGING LOG ADDED HERE ---
+                        console.error("AJAX Error Details:", jqXHR);
+                        // --- END DEBUGGING LOG ---
+
+                        let errorMessage = "Submission failed: Network error or server not found. Check XAMPP/server.";
+                        
+                        if (jqXHR.status) {
+                             // Check for specific HTTP errors
+                            errorMessage = `Submission failed (HTTP ${jqXHR.status}): `;
+                            if (jqXHR.status === 404) {
+                                errorMessage += "File 'process.php' not found. Check the file path and that Apache is running.";
+                            } else if (jqXHR.status === 500) {
+                                errorMessage += "Internal Server Error. Check your PHP code and error logs in XAMPP.";
+                            } else {
+                                errorMessage += `Server returned status code ${jqXHR.status}.`;
+                            }
+                        }
+                        
+                        displayError(errorMessage);
+                    }
+                });
+            });
+
+
+            // --- Function to format and display the results ---
+            function displayResults(data) {
+                // Format the submitted date nicely
+                const submittedDate = new Date(data.startDate).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+
+                // Generate the HTML for the confirmation card
+                const resultHTML = `
+                    <div class="flex items-center mb-4">
+                        <svg class="w-8 h-8 text-green-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <h3 class="text-2xl font-bold text-green-800">Application Submitted Successfully!</h3>
+                    </div>
+                    <p class="text-gray-700 mb-6">
+                        Thank you, <span class="font-semibold">${data.fullName}</span>! Your registration for 
+                        <span class="font-semibold text-blue-600">${data.course}</span> has been received.
+                    </p>
+
+                    <div class="space-y-3 p-4 bg-white rounded-lg border border-gray-100 shadow-inner">
+                        <p class="text-sm">
+                            <span class="font-medium text-gray-500 w-32 inline-block">Email:</span> 
+                            <span class="text-gray-800 break-words">${data.email}</span>
+                        </p>
+                        <p class="text-sm">
+                            <span class="font-medium text-gray-500 w-32 inline-block">Phone:</span> 
+                            <span class="text-gray-800">${data.phone}</span>
+                        </p>
+                        <p class="text-sm">
+                            <span class="font-medium text-gray-500 w-32 inline-block">Course:</span> 
+                            <span class="text-gray-800 font-bold">${data.course}</span>
+                        </p>
+                        <p class="text-sm">
+                            <span class="font-medium text-gray-500 w-32 inline-block">Start Date:</span> 
+                            <span class="text-gray-800">${submittedDate}</span>
+                        </p>
+                        <p class="text-sm">
+                            <span class="font-medium text-gray-500 w-32 inline-block align-top">Comments:</span> 
+                            <span class="text-gray-800 inline-block max-w-[calc(100%-130px)]">${data.comments || 'N/A'}</span>
+                        </p>
+                    </div>
+                `;
+
+                // 3. Display Results
+                $('#submissionResult').html(resultHTML);
+                $('#formContainer').addClass('hidden');
+                $('#resultContainer').removeClass('hidden');
+                
+                // Update the header
+                $('h1').text('Application Confirmation');
+                $('p.text-gray-500').text('Your details have been successfully recorded.');
+            }
+            
+            // --- Reset Button Handler ---
+            $('#newApplicationBtn').on('click', function() {
+                // Clear the form
+                $('#registrationForm')[0].reset();
+                
+                // Switch back to the form view
+                $('#resultContainer').addClass('hidden');
+                $('#formContainer').removeClass('hidden');
+
+                // Restore the original header
+                $('h1').text('Course Registration');
+                $('p.text-gray-500').text('Submit your details to enroll in the program.');
+            });
+        });
+    </script>
+</body>
+</html>
